@@ -1,0 +1,37 @@
+# Pukka Catalog stack: FastAPI API + Postgres.
+#
+#   docker compose up --build      # start (API on http://localhost:8000)
+#   docker compose down            # stop (data kept in the named volume)
+#   docker compose down -v         # stop and wipe the database
+#
+# Data persists in the `pukka_pgdata` volume across restarts.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pukka
+      POSTGRES_PASSWORD: pukka
+      POSTGRES_DB: pukka
+    volumes:
+      - pukka_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pukka -d pukka"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://pukka:pukka@db:5432/pukka
+    # Host port defaults to 8000; override with CATALOG_PORT if 8000 is taken
+    # (e.g. another project already binds it): CATALOG_PORT=8001 docker compose up
+    ports:
+      - "${CATALOG_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pukka_pgdata:

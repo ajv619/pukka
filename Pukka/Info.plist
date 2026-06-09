@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleDisplayName</key>
+    <string>Pukka</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+
+    <!-- Minimum iOS version -->
+    <key>MinimumOSVersion</key>
+    <string>17.0</string>
+
+    <!-- Orientation: portrait only (scan flow is portrait-first) -->
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+
+    <!-- Required device: iPhone -->
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+
+    <!-- Launch screen: blank white, iOS will show it for ~0.1s before SwiftUI takes over -->
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string>LaunchBackground</string>
+    </dict>
+
+    <!-- Status bar styling handled by SwiftUI's preferredColorScheme -->
+    <key>UIViewControllerBasedStatusBarAppearance</key>
+    <true/>
+
+    <!-- Permissions: camera is used as a backup capture when the Pi scanner isn't available -->
+    <key>NSCameraUsageDescription</key>
+    <string>Pukka uses the camera for reference photos when your Pukka scanner is offline.</string>
+
+    <!-- Photo library: saving scan snapshots -->
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>Save scan photos to your library.</string>
+
+    <!-- Local network: the Pukka scanner is discovered on your Wi-Fi -->
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Pukka discovers your scanner on your local network.</string>
+
+    <!-- Bonjour service type the Pi advertises -->
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_pukka._tcp</string>
+    </array>
+
+    <!-- Background modes: none required for now -->
+
+    <!-- Home Screen quick action: long-press app icon → "Start Scan" -->
+    <key>UIApplicationShortcutItems</key>
+    <array>
+        <dict>
+            <key>UIApplicationShortcutItemType</key>
+            <string>com.pukka.app.scan</string>
+            <key>UIApplicationShortcutItemTitle</key>
+            <string>Start Scan</string>
+            <key>UIApplicationShortcutItemSubtitle</key>
+            <string>Authenticate a pair</string>
+            <key>UIApplicationShortcutItemIconSymbolName</key>
+            <string>viewfinder</string>
+        </dict>
+    </array>
+
+    <!--
+      Custom fonts. Pukka uses Poppins for display copy. The TTFs live in
+      Pukka/Resources/Fonts/ (see FONTS_README.md). Filenames here must
+      match exactly. If a file is missing the system silently falls back
+      to its default sans face — the app still runs and is still legible,
+      it just doesn't carry the brand voice. Times New Roman is
+      pre-installed on iOS and does not need to be declared here.
+    -->
+    <key>UIAppFonts</key>
+    <array>
+        <string>Poppins-Regular.ttf</string>
+        <string>Poppins-Medium.ttf</string>
+        <string>Poppins-SemiBold.ttf</string>
+        <string>Poppins-Bold.ttf</string>
+    </array>
+</dict>
+</plist>

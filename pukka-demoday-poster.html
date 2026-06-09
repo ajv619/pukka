@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pukka — Demo Day Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3f2ea;
+    --card:#ffffff;
+    --ink:#16201a;
+    --ink2:#4a5d52;
+    --brand:#1aa85d;
+    --brand-d:#0c6e3c;
+    --brand-dd:#06532c;
+    --line:rgba(12,110,60,.26);
+    --line-d:rgba(12,110,60,.13);
+    --tint:rgba(26,168,93,.09);
+    --tint2:rgba(26,168,93,.05);
+    --red:#bb3322;
+    --on-green:#04331c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:#d8d6cc;}
+
+  /* ---------- PRINT: emit a true vector PDF, one poster-sized page ----------
+     The .page is 2400x1800px @96dpi = 25in x 18.75in. Matching @page size keeps
+     Chrome's print-to-PDF as crisp vector text instead of a giant flattened
+     raster (a 38MP image is what triggered the PDFKit "holographic" glitch). */
+  @page{ size:25in 24.0625in; margin:0; }
+  *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  @media print{
+    html,body{ background:#fff; width:2400px; height:2310px; }
+    .page{ box-shadow:none; }
+  }
+  .display{font-family:"Archivo","Arial Narrow",Arial,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.9;}
+  .eyebrow{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:19px;color:var(--brand);}
+  body{font-family:"PT Serif",Georgia,serif;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;}
+
+  .page{position:relative;width:2400px;height:2310px;background:var(--paper);
+    padding:42px 56px 34px;overflow:hidden;display:flex;flex-direction:column;gap:24px;}
+  .tab{position:absolute;background:var(--brand);z-index:5;top:50%;transform:translateY(-50%);width:16px;height:250px;}
+  .tab.left{left:0;}
+  .tab.left::after{content:"";position:absolute;top:50%;transform:translateY(-50%);left:16px;width:22px;height:116px;background:var(--brand);}
+  .tab.right{right:0;}
+  .tab.right::after{content:"";position:absolute;top:50%;transform:translateY(-50%);right:16px;width:22px;height:116px;background:var(--brand);}
+
+  /* ---------- TITLE ---------- */
+  header{display:flex;align-items:flex-end;justify-content:space-between;padding:0 14px;}
+  .brand{display:flex;align-items:flex-end;gap:26px;}
+  .logo{font-size:120px;color:var(--brand-d);}
+  .tagwrap{padding-bottom:14px;}
+  .tagwrap .t1{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:25px;color:var(--brand-d);line-height:1;}
+  .tagwrap .t2{font-size:22px;font-style:italic;color:var(--ink2);margin-top:9px;}
+  .head-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:11px;}
+  .pill{font-family:"Archivo",sans-serif;font-weight:800;font-size:24px;letter-spacing:.10em;text-transform:uppercase;background:var(--brand);color:var(--on-green);border-radius:9px;padding:11px 26px;}
+  .head-right .meta{font-size:22px;color:var(--ink2);}
+
+  /* ---------- HERO ---------- */
+  .hero{display:grid;grid-template-columns:1.18fr 1fr 0.92fr;gap:0;background:var(--card);
+    border:2px solid var(--brand);border-radius:22px;overflow:hidden;box-shadow:0 6px 22px rgba(12,60,35,.10);}
+  .hero > div{padding:30px 36px;}
+  .hero .prob{background:linear-gradient(160deg,#fff, #f1faf4);border-right:1.5px solid var(--line-d);display:flex;flex-direction:column;justify-content:center;gap:14px;}
+  .hero .prob .stat{font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;
+    font-size:62px;line-height:.96;color:var(--ink);}
+  .hero .prob .stat b{color:var(--brand-d);}
+  .hero .prob .stake{font-size:24px;line-height:1.34;color:var(--ink);}
+  .hero .prob .stake b{color:var(--red);font-weight:700;}
+
+  .hero .fix{display:flex;flex-direction:column;justify-content:center;gap:14px;border-right:1.5px solid var(--line-d);}
+  .hero .fix .lead{font-size:27px;line-height:1.33;color:var(--ink);}
+  .hero .fix .lead b{color:var(--brand-d);font-weight:700;}
+  .hero .fix .wedge{font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;
+    font-size:40px;line-height:.98;color:var(--brand-d);}
+  .hero .fix .wedge span{display:block;font-family:"PT Serif",serif;font-weight:400;font-style:italic;text-transform:none;letter-spacing:0;font-size:20px;color:var(--ink2);margin-top:8px;}
+  .hero .fix .proof{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px;}
+  .hero .fix .proof span{font-family:"Archivo",sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.03em;
+    background:var(--tint);color:var(--brand-d);border:1.5px solid var(--line);border-radius:999px;padding:7px 15px;}
+
+  .hero .shot{position:relative;background:radial-gradient(120% 120% at 70% 30%, #e7f6ee, #ffffff 70%);
+    display:flex;align-items:center;justify-content:center;}
+  .hero .shot img.app{height:330px;border-radius:24px;box-shadow:0 12px 30px rgba(12,60,35,.30);border:1px solid var(--line-d);transform:rotate(-4deg);}
+  .hero .shot img.scan{position:absolute;right:30px;bottom:24px;width:150px;height:150px;object-fit:cover;border-radius:16px;
+    box-shadow:0 8px 20px rgba(12,60,35,.30);border:3px solid #fff;transform:rotate(5deg);}
+  .hero .shot .cap{position:absolute;left:0;bottom:14px;width:100%;text-align:center;font-family:"Archivo",sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);}
+
+  /* ---------- SUPPORTING COLUMNS ---------- */
+  .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+  .col{display:flex;flex-direction:column;gap:16px;}
+  .sec{display:flex;flex-direction:column;gap:13px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 6px rgba(12,60,35,.05); height:100%;}
+  .sec > .hd{display:flex;align-items:center;gap:13px;}
+  .sec > .hd h2{font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;font-size:27px;letter-spacing:-.01em;color:var(--brand-d);line-height:1;white-space:nowrap;}
+  .sec > .hd .rule{flex:1;height:3px;background:var(--brand);border-radius:2px;opacity:.85;}
+
+  /* market funnel */
+  .funnel{display:flex;flex-direction:column;gap:8px;}
+  .frow{display:flex;align-items:center;gap:13px;border:1.5px solid var(--line-d);border-radius:11px;padding:11px 16px;background:var(--card);}
+  .frow.sam{background:var(--tint2);}
+  .frow.som{background:var(--tint);border-color:var(--line);}
+  .frow .k{font-family:"Archivo",sans-serif;font-weight:900;font-size:18px;color:var(--on-green);background:var(--brand);border-radius:7px;padding:6px 11px;}
+  .frow .big{font-family:"Archivo",sans-serif;font-weight:900;font-size:30px;line-height:1;color:var(--brand-d);letter-spacing:-.01em;}
+  .frow .sm{font-size:17px;line-height:1.2;color:var(--ink);margin-top:2px;}
+  .fnote{font-size:17px;line-height:1.3;color:var(--ink2);font-style:italic;}
+  .fnote b{color:var(--brand-d);font-style:normal;font-weight:700;}
+  .compare{font-size:18px;line-height:1.32;color:var(--ink);}
+  .compare b{color:var(--brand-d);font-weight:700;}
+  .compare .x{color:var(--red);font-weight:700;}
+
+  /* personas */
+  .persona{display:flex;gap:14px;align-items:flex-start;}
+  .persona .tag{font-family:"Archivo",sans-serif;font-weight:900;font-size:23px;color:var(--on-green);background:var(--brand);border-radius:8px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex:0 0 40px;}
+  .persona .ttl{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:19px;color:var(--ink);line-height:1.05;}
+  .persona .ds{font-size:18px;line-height:1.28;color:var(--ink);margin-top:3px;}
+  .persona .ds b{color:var(--brand-d);font-weight:700;}
+  .quote{border-left:5px solid var(--brand);background:var(--tint2);border-radius:0 11px 11px 0;padding:11px 17px;}
+  .quote p{font-size:19px;line-height:1.3;font-style:italic;color:var(--ink);}
+  .quote .src{display:inline;font-family:"Archivo",sans-serif;font-style:normal;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);}
+  .quote .src .app{color:var(--brand-d);}
+
+  /* how it works */
+  .flow{display:flex;flex-direction:column;gap:9px;}
+  .fstep{display:flex;align-items:center;gap:13px;}
+  .fstep .n{font-family:"Archivo",sans-serif;font-weight:900;font-size:21px;color:var(--on-green);background:var(--brand);width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:0 0 38px;}
+  .fstep .ft{font-size:19px;line-height:1.18;color:var(--ink);}
+  .fstep .ft b{color:var(--brand-d);font-weight:700;}
+  .method{font-size:18px;line-height:1.34;color:var(--ink);}
+  .method b{color:var(--brand-d);font-weight:700;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-family:"Archivo",sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.03em;border:1.5px solid var(--brand);border-radius:999px;padding:5px 13px;color:var(--brand-d);}
+  .chip.soon{border-style:dashed;color:var(--ink2);border-color:var(--line);}
+
+  /* ---------- BUSINESS STRIP ---------- */
+  .bizwrap{display:flex;flex-direction:column;gap:13px;}
+  .biz{display:grid;grid-template-columns:1.12fr 1fr 1fr 1.04fr;gap:18px;}
+  .tile{border:1.5px solid var(--line);border-radius:14px;padding:15px 19px;background:var(--card);display:flex;flex-direction:column;gap:9px;box-shadow:0 2px 6px rgba(12,60,35,.05);}
+  .tile h3{font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;font-size:21px;letter-spacing:-.01em;color:var(--brand-d);line-height:1;}
+  .tile h3 .badge{font-family:"Archivo",sans-serif;font-weight:800;font-size:13px;background:var(--brand);color:var(--on-green);border-radius:5px;padding:3px 8px;margin-left:6px;letter-spacing:.03em;}
+  .tile p{font-size:17px;line-height:1.3;color:var(--ink);}
+  .tile p b{color:var(--brand-d);font-weight:700;}
+  .fly{display:flex;flex-direction:column;gap:5px;}
+  .fly .s{display:flex;align-items:center;gap:9px;font-size:16px;line-height:1.2;color:var(--ink);}
+  .fly .s .d{width:9px;height:9px;background:var(--brand);border-radius:50%;flex:0 0 9px;}
+  .fly .s b{color:var(--brand-d);font-weight:700;}
+  .fly .loop{font-size:14px;font-style:italic;color:var(--ink2);}
+  .fly .loop b{color:var(--brand-d);font-style:normal;font-weight:700;}
+  .ue{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .ue .m{border:1.5px solid var(--line-d);border-radius:9px;padding:8px 11px;background:var(--tint2);}
+  .ue .m .mv{font-family:"Archivo",sans-serif;font-weight:900;font-size:25px;line-height:1;color:var(--brand-d);letter-spacing:-.01em;}
+  .ue .m .ml{font-size:13.5px;line-height:1.16;color:var(--ink2);margin-top:3px;}
+  .ue-foot{font-size:14px;line-height:1.24;color:var(--ink2);font-style:italic;}
+  .ue-foot b{color:var(--brand-d);font-style:normal;font-weight:700;}
+  .wtp-row{display:flex;flex-wrap:wrap;gap:7px;}
+  .wchip{font-family:"Archivo",sans-serif;font-weight:700;font-size:13.5px;color:var(--ink);border:1.5px solid var(--line-d);border-radius:999px;padding:5px 11px;background:var(--tint2);}
+  .wchip b{color:var(--brand-d);font-weight:800;}
+  ul.guard{list-style:none;display:flex;flex-direction:column;gap:6px;}
+  ul.guard li{font-size:15.5px;line-height:1.2;padding-left:23px;position:relative;color:var(--ink);}
+  ul.guard li::before{content:"\2713";position:absolute;left:0;top:0;color:var(--brand);font-family:"Archivo",sans-serif;font-weight:900;font-size:15px;}
+  ul.guard li b{color:var(--brand-d);font-weight:700;}
+
+  /* ---------- FIVE SEAMS ---------- */
+  .seams .sh{display:flex;align-items:center;gap:14px;margin-bottom:11px;}
+  .seams .sh h2{font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;font-size:24px;color:var(--brand-d);letter-spacing:-.01em;white-space:nowrap;}
+  .seams .sh .sub{font-size:16px;font-style:italic;color:var(--ink2);}
+  .seams .sh .rule{flex:1;height:3px;background:var(--brand);border-radius:2px;opacity:.7;}
+  .seam-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+  .seam{border:1.5px solid var(--line-d);border-top:5px solid var(--brand);border-radius:11px;padding:12px 15px;display:flex;flex-direction:column;gap:5px;background:var(--card);}
+  .seam .nm{font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;font-size:21px;color:var(--brand-d);letter-spacing:-.01em;}
+  .seam .axiom{font-size:13.5px;font-style:italic;color:var(--ink2);line-height:1.18;}
+  .seam .todo{font-size:16px;line-height:1.26;color:var(--ink);}
+  .seam .todo b{color:var(--brand-d);font-weight:700;}
+
+  /* ---------- TAM/SAM/SOM — CONCENTRIC CIRCLES ---------- */
+  .tamsam{display:flex;align-items:center;gap:22px;}
+  .circwrap{position:relative;width:248px;height:248px;flex:0 0 248px;}
+  .circ{position:absolute;left:50%;bottom:0;transform:translateX(-50%);border-radius:50%;box-shadow:0 2px 8px rgba(12,60,35,.10);}
+  .circ.tam{width:248px;height:248px;background:rgba(26,168,93,.13);border:2.5px solid var(--brand);}
+  .circ.sam{width:172px;height:172px;background:rgba(26,168,93,.30);border:2.5px solid var(--brand-d);}
+  .circ.som{width:104px;height:104px;background:var(--brand-d);border:2.5px solid var(--brand-dd);}
+  .clab{position:absolute;left:50%;transform:translateX(-50%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1;}
+  .clab .k{font-family:"Archivo",sans-serif;font-weight:900;font-size:13px;letter-spacing:.06em;}
+  .clab .cv{font-family:"Archivo",sans-serif;font-weight:900;font-size:19px;letter-spacing:-.01em;}
+  .clab.tam{bottom:206px;color:var(--brand-d);}
+  .clab.sam{bottom:116px;color:var(--brand-dd);}
+  .clab.som{bottom:33px;color:#fff;}
+  .tamleg{display:flex;flex-direction:column;gap:11px;flex:1;}
+  .tl{position:relative;padding-left:23px;font-size:15px;line-height:1.18;color:var(--ink2);}
+  .tl b{display:block;font-family:"Archivo",sans-serif;font-weight:800;font-size:16px;color:var(--brand-d);text-transform:uppercase;letter-spacing:.01em;margin-bottom:1px;}
+  .tl::before{content:"";position:absolute;left:0;top:2px;width:13px;height:13px;border-radius:50%;}
+  .tl.tam::before{background:rgba(26,168,93,.30);border:2px solid var(--brand);}
+  .tl.sam::before{background:rgba(26,168,93,.45);border:2px solid var(--brand-d);}
+  .tl.som::before{background:var(--brand-d);border:2px solid var(--brand-dd);}
+
+  /* ---------- CHARTS ---------- */
+  .charts{display:grid;grid-template-columns:1.22fr 1fr 1fr;gap:22px;}
+
+  /* capability matrix */
+  .matrix{display:flex;flex-direction:column;border:1.5px solid var(--line-d);border-radius:10px;overflow:hidden;}
+  .mrow{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr;}
+  .mrow > div{padding:8px 8px;text-align:center;font-size:15px;border-bottom:1px solid var(--line-d);border-right:1px solid var(--line-d);}
+  .mrow:last-child > div{border-bottom:none;}
+  .mrow > div:last-child{border-right:none;}
+  .mrow .ml{text-align:left;font-family:"Archivo",sans-serif;font-weight:700;font-size:14.5px;color:var(--ink);}
+  .mrow.mh > div{font-family:"Archivo",sans-serif;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.02em;background:var(--tint2);color:var(--ink2);}
+  .mrow.mh .pk{background:var(--brand);color:var(--on-green);}
+  .mrow.mh .ex{display:block;font-family:"PT Serif",serif;font-weight:400;font-style:italic;text-transform:none;letter-spacing:0;font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.05;}
+  .mrow .pk{background:var(--tint);}
+  .mrow .y{font-family:"Archivo",sans-serif;font-weight:900;font-size:17px;color:var(--brand);}
+  .mrow .pk.y{color:var(--brand-dd);}
+  .mrow .n{color:#c2c2bb;font-family:"Archivo",sans-serif;font-weight:800;font-size:16px;}
+  .chart{border:1.5px solid var(--line);border-radius:14px;padding:14px 19px 15px;background:var(--card);display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 6px rgba(12,60,35,.05);}
+  .chart .chd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  .chart .chd h3{font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;font-size:21px;letter-spacing:-.01em;color:var(--brand-d);line-height:1;}
+  .chart .chd .u{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;font-style:normal;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);}
+  .winline{font-size:15px;line-height:1.25;color:var(--ink);margin-top:auto;}
+  .winline b{color:var(--brand-d);font-weight:700;}
+  .winline .x{color:var(--red);font-weight:700;}
+
+  /* horizontal bars */
+  .hbars{display:flex;flex-direction:column;gap:10px;}
+  .hbar{display:grid;grid-template-columns:120px 1fr 64px;align-items:center;gap:11px;}
+  .hbar .lab{font-family:"Archivo",sans-serif;font-weight:700;font-size:15px;color:var(--ink);text-align:right;line-height:1.04;}
+  .hbar .track{position:relative;height:25px;background:var(--tint2);border:1px solid var(--line-d);border-radius:7px;overflow:hidden;}
+  .hbar .fill{position:absolute;left:0;top:0;height:100%;border-radius:6px;background:linear-gradient(90deg,#d98b7f,var(--red));}
+  .hbar .fill.win{background:linear-gradient(90deg,var(--brand),var(--brand-dd));}
+  .hbar .val{font-family:"Archivo",sans-serif;font-weight:900;font-size:15px;color:var(--red);line-height:1;}
+  .hbar .val.win{color:var(--brand-d);}
+
+  /* risk-transfer bars (Insured to Value) */
+  .riskbars{display:flex;flex-direction:column;gap:13px;}
+  .rb-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;}
+  .rb-lab{font-family:"Archivo",sans-serif;font-weight:700;font-size:14.5px;color:var(--ink);}
+  .rb-amt{font-family:"Archivo",sans-serif;font-weight:900;font-size:16px;white-space:nowrap;}
+  .rb-amt.bad{color:var(--red);}
+  .rb-amt.win{color:var(--brand-d);}
+  .rb-track{position:relative;height:38px;border-radius:8px;overflow:hidden;border:1px solid var(--line-d);}
+  .rb-fill{position:absolute;inset:0;display:flex;align-items:center;padding:0 14px;}
+  .rb-fill span{font-family:"Archivo",sans-serif;font-weight:700;font-size:13.5px;color:#fff;letter-spacing:.01em;white-space:nowrap;}
+  .rb-fill.bad{background:linear-gradient(90deg,#d98b7f,var(--red));}
+  .rb-fill.win{background:linear-gradient(90deg,var(--brand),var(--brand-dd));}
+  .rb-econ{display:flex;align-items:center;gap:13px;margin-top:14px;padding:10px 14px;border:1.5px solid var(--line);border-radius:11px;background:var(--tint);}
+  .rb-econ .v{font-family:"Archivo",sans-serif;font-weight:900;font-size:32px;line-height:1;color:var(--brand-d);letter-spacing:-.01em;}
+  .rb-econ .l{font-size:14px;line-height:1.22;color:var(--ink2);}
+  .rb-econ .l b{color:var(--brand-d);font-weight:700;}
+
+  /* vertical bars */
+  .vbars{display:flex;align-items:flex-end;justify-content:space-around;gap:16px;height:132px;}
+  .vbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;}
+  .vbar .cv{font-family:"Archivo",sans-serif;font-weight:900;font-size:18px;color:var(--brand-d);line-height:1;}
+  .vbar .col{width:62%;min-height:6px;background:linear-gradient(180deg,var(--brand),var(--brand-d));border-radius:7px 7px 0 0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.06);}
+  .vbar .xl{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;color:var(--ink2);text-align:center;line-height:1.12;text-transform:uppercase;letter-spacing:.02em;}
+  .vbar .xl b{display:block;color:var(--ink);font-size:14.5px;}
+
+  /* ---------- PILOT FINDINGS ---------- */
+  .findings{border:2px solid var(--brand);border-radius:16px;background:linear-gradient(160deg,#ffffff,#eef9f2);padding:15px 24px 17px;display:flex;flex-direction:column;gap:12px;}
+  .findings .fhd{display:flex;align-items:center;gap:15px;}
+  .findings .fhd h2{font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;font-size:24px;color:var(--brand-d);letter-spacing:-.01em;white-space:nowrap;}
+  .findings .fhd .badge{font-family:"Archivo",sans-serif;font-weight:800;font-size:13px;letter-spacing:.05em;background:var(--brand);color:var(--on-green);border-radius:6px;padding:5px 11px;text-transform:uppercase;}
+  .findings .fhd .sub{font-size:16px;font-style:italic;color:var(--ink2);}
+  .findings .fhd .rule{flex:1;height:3px;background:var(--brand);opacity:.7;border-radius:2px;}
+  .fgrid{display:grid;grid-template-columns:1.02fr 1.02fr 1.18fr;gap:22px;align-items:stretch;}
+  .fpanel{display:flex;flex-direction:column;gap:8px;}
+  .fpanel .pt{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:.02em;color:var(--ink);}
+  .fpanel .pt span{color:var(--ink2);font-weight:700;font-size:13px;font-style:italic;text-transform:none;letter-spacing:0;margin-left:6px;}
+
+  /* Outline Comparison */
+  .outline-top{display:flex;justify-content:center;gap:16px;margin-bottom:12px;}
+  .outline-item{text-align:center;}
+  .outline-item img{height:140px;width:auto; object-fit:contain;display:block;margin:0 auto;}
+  .outline-bottom{display:flex;justify-content:center;gap:16px;margin-bottom:12px;}
+  
+  
+  /* readings table */
+  .spectral-data{display:flex;justify-content:center;align-items:flex-start;gap:12px;}
+  .spectral-data img{width:calc(50% - 6px);height:auto;border:1px solid var(--line-d);border-radius:8px;}
+  .weight-table{width:100%;border-collapse:collapse;text-align:center;font-size:16px;}
+  .weight-table th,
+  .weight-table td{
+    border:1px solid var(--line);
+    padding:4px 8px;
+  }
+  
+  .weight-table th{
+    font-family:"Archivo",sans-serif;
+    font-weight:700;
+    background:#1aa85d;
+  }
+  .weight-stat{display:flex;flex-direction:column;gap:7px;}
+  .weight-delta{border:1.5px solid var(--line);border-radius:10px;background:var(--tint);padding:9px 12px;text-align:center;}
+  .weight-delta span{display:block;font-family:"Archivo",sans-serif;font-weight:900;font-size:36px;line-height:1;color:var(--brand-d);letter-spacing:-.01em;}
+  .weight-delta b{display:block;font-family:"Archivo",sans-serif;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);margin-top:3px;}
+  .weight-note{font-size:14px;line-height:1.2;color:var(--ink2);text-align:center;}
+  .weight-note b{color:var(--brand-d);font-weight:700;}
+  .data-bottom{height:auto;}
+
+  /* extrapolation flow */
+  .extra{display:flex;flex-direction:column;gap:9px;}
+  .estep{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;border:1.5px solid var(--line-d);border-radius:10px;padding:9px 14px;background:var(--card);}
+  .estep .el{font-size:15.5px;line-height:1.18;color:var(--ink);}
+  .estep .el b{color:var(--brand-d);font-weight:700;}
+  .estep .ev{font-family:"Archivo",sans-serif;font-weight:900;font-size:20px;color:var(--brand-d);white-space:nowrap;}
+  .estep.win{background:var(--tint);border-color:var(--line);}
+  .ecap{font-size:13.5px;font-style:italic;color:var(--ink2);line-height:1.25;}
+  .ecap b{color:var(--brand-d);font-style:normal;font-weight:700;}
+
+  /* ---------- FOOTER ---------- */
+  footer{display:flex;align-items:center;justify-content:space-between;gap:26px;border-top:2px solid var(--line);padding-top:10px;margin-top:2px;}
+  footer .sources{font-size:12.5px;color:var(--ink2);line-height:1.3;flex:1;}
+  footer .sources b{color:var(--brand-d);font-weight:700;font-family:"Archivo",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:12px;}
+  footer .mark{font-family:"Archivo",sans-serif;font-weight:900;font-size:28px;color:var(--brand-d);text-align:right;letter-spacing:-.01em;white-space:nowrap;}
+  footer .mark small{display:block;font-family:"PT Serif",serif;font-weight:400;font-style:italic;font-size:15px;color:var(--ink2);letter-spacing:0;text-transform:none;margin-top:2px;}
+</style>
+</head>
+<body>
+<div class="page">
+  <span class="tab left"></span><span class="tab right"></span>
+
+  <!-- TITLE -->
+  <header>
+    <div class="brand">
+      <div class="display logo">PUKKA</div>
+      <div class="tagwrap">
+        <div class="t1">Desktop Sneaker Authentication · Backed by Insurance</div>
+        <div class="t2">A hardware scanner + iOS app + a certificate that actually covers the shop</div>
+      </div>
+    </div>
+    <div class="head-right">
+      <span class="pill">Demo Day</span>
+      <div class="meta">ECE 140B · UC San Diego · June 2026</div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="prob">
+      <div class="eyebrow">The Problem</div>
+      <div class="stat">Up to <b>1 in 5</b> sneakers on the resale market is <b>counterfeit.</b></div>
+      <div class="stake">Shops pay <b style="color:var(--brand-d)">11–13%</b> to StockX or <b style="color:var(--brand-d)">$7/scan</b> to Entrupy — and a single <b>$200 chargeback</b> wipes out 5–10 good sales.</div>
+    </div>
+    <div class="fix">
+      <div class="eyebrow">The Fix</div>
+      <div class="lead">A desktop scanner reads <b>spectral signature, weight &amp; microtexture</b> — physical signals a photo can't fake — and issues a certificate <b>insured up to declared value.</b></div>
+      <div class="wedge">When we miss, we pay.<span>We don't win on price or speed — we're measurably more precise, and we insure the verdict.</span></div>
+      <div class="proof"><span>Spectral + weight</span><span>Insured to value</span><span>4 physical signals</span></div>
+    </div>
+    <div class="shot">
+      <img class="app" src="app_crop.png" alt="Pukka app">
+      <img class="scan" src="hero_scan.png" alt="Shoe in scanner">
+      <div class="cap">The Pukka app + multi-sensor scanner</div>
+    </div>
+  </div>
+
+  <!-- PILOT FINDINGS -->
+    <div class="findings">
+      <div class="fhd"><h2>Findings</h2><span class="badge">Live from our sensors</span><span class="sub">how the readings underwrite the guarantee</span><span class="rule"></span></div>
+      <div class="fgrid">
+
+        <!-- outline comparison -->
+        <div class="fpanel">
+          <div class="outline-top">
+            <div class="outline-item">
+              <img src="real outline.png" alt="Authentic">
+              <p>Authentic</p>
+            </div>
+            <div class="outline-item">
+              <img src="fake outline.png" alt="Counterfeit">
+              <p>Counterfeit</p>
+            </div>
+            <div class="outline-item">
+              <img src="realvsfake.png" alt="Comparison Overlay">
+              <p>Comparison Map</p>
+            </div>
+          </div>
+          <div class="outline-bottom">
+            <div class="outline-item">
+              <img src="real_magnification.png" alt="Authentic">
+              <p>Authentic</p>
+            </div>
+            <div class="outline-item">
+              <img src="fake_magnification.png" alt="Counterfeit">
+              <p>Counterfeit</p>
+            </div>
+            <div class="outline-item">
+              <img src="real_toe_magnification.png" alt="Authentic">
+              <p>Authentic</p>
+            </div>
+            <div class="outline-item">
+              <img src="fake_toe_magnification.png" alt="Counterfeit">
+              <p>Counterfeit</p>
+            </div>
+          </div>
+        </div>
+        
+        
+
+        <!-- readings table -->
+        <div class="fpanel">
+          <div class="data-top">
+            <div class="spectral-data">
+              <img src="spectral_raw.png" alt="Average Raw Values — Real vs Fake">
+              <img src="spectral_normalized.png" alt="Average Normalized Values — Real vs Fake">
+            </div>
+          </div>
+          <div class="data-bottom">
+            <div class="pt">Weight Comparison</div>
+            <div class="weight-stat">
+              <div class="weight-delta">
+                <span>+59.7 g</span>
+                <b>counterfeit total weight difference</b>
+              </div>
+              <table class="weight-table">
+                <tr>
+                  <th>Authentic</th>
+                  <th>Counterfeit</th>
+                </tr>
+                <tr>
+                  <td>486.2 g</td>
+                  <td>545.9 g</td>
+                </tr>
+              </table>
+              <div class="weight-note">Counterfeit sample measured <b>12.3%</b> heavier than the authentic pair.</div>
+            </div>
+          </div>
+          
+        </div>
+
+        <!-- extrapolation to business -->
+        <div class="fpanel">
+          <div class="pt">From Data → Business <span>measured separation → modeled margin</span></div>
+          <div class="extra">
+            <div class="estep"><div class="el"><b>Measured</b> spectral gap · normalized</div><div class="ev">5.2%</div></div>
+            <div class="estep"><div class="el"><i>Target</i> <b>miss rate</b> → claims paid</div><div class="ev">0.3%</div></div>
+            <div class="estep win"><div class="el"><i>Target</i> payout reserve per scan</div><div class="ev">~$1</div></div>
+            <div class="estep win"><div class="el"><i>Target</i> net <b>insurance margin</b></div><div class="ev">~70%</div></div>
+          </div>
+          <div class="ecap">Normalized spectra differ <b>5.2% avg</b> (up to <b>10.3%</b> at 730 nm), raw reflectance <b>~69%</b> — a clean split; rates below are <b>targets</b> that tighten as the dataset grows. The <b>network effect</b> <i>is</i> the moat.</div>
+        </div>
+      </div>
+    </div>
+
+  <!-- SUPPORTING -->
+  <div class="cols">
+
+    <!-- COL 1 : MARKET -->
+    <div class="col">
+      <div class="sec">
+        <div class="hd"><h2>The Market</h2><span class="rule"></span></div>
+        <div class="tamsam">
+          <div class="circwrap">
+            <div class="circ tam"></div>
+            <div class="circ sam"></div>
+            <div class="circ som"></div>
+            <div class="clab tam"><span class="k">TAM</span><span class="cv">$6B</span></div>
+            <div class="clab sam"><span class="k">SAM</span><span class="cv">~$90M</span></div>
+            <div class="clab som"><span class="k">SOM</span><span class="cv">$0.9–4.5M</span></div>
+          </div>
+          <div class="tamleg">
+            <div class="tl tam"><b>TAM — $6B</b>US sneaker resale (2025)</div>
+            <div class="tl sam"><b>SAM — ~$90M / yr</b>~25K independent US resale &amp; consignment shops</div>
+            <div class="tl som"><b>SOM — $0.9M → $4.5M</b>250 shops (1%) Yr 1 → 1,250 (5%) Yr 3</div>
+          </div>
+        </div>
+        <div class="fnote">We're <b>not</b> chasing the $30B global market — we win the <b>independent US shop</b> first.</div>
+      </div>
+    </div>
+
+    <!-- COL 2 : CUSTOMER -->
+    <div class="col">
+      <div class="sec">
+        <div class="hd"><h2>The Customer</h2><span class="rule"></span></div>
+        <div class="persona"><div class="tag">A</div><div><div class="ttl">Independent Resale Shop</div><div class="ds">Priced out of Entrupy; eats <b>labor + chargeback risk.</b> <span style="color:var(--ink2)">Firekicks SD · Shoehabit · Hyperclub</span></div></div></div>
+        <div class="persona"><div class="tag">B</div><div><div class="ttl">High-Volume Reseller</div><div class="ds"><b>100–200 scans/mo;</b> manual checks don't scale. <span style="color:var(--ink2)">Culture · Kobey's · Laced Up Manhattan</span></div></div></div>
+        <div class="quote"><p>"The industry needs something on-site — not 15–20 photos sent to an app, then waiting 20 minutes."    <span class="src">— Alex, Hyperclub · <span class="app">uses CheckCheck</span></span></p></div>
+        <div class="quote"><p>"Perfect accuracy is the most important thing — we only use the app on pairs over $500."    <span class="src">— Hector, Laced Up Manhattan · <span class="app">uses Legit App</span></span></p></div>
+      </div>
+    </div>
+
+    <!-- COL 3 : HOW IT WORKS -->
+    <div class="col">
+      <div class="sec">
+        <div class="hd"><h2>How It Works</h2><span class="rule"></span></div>
+        <div class="flow">
+          <div class="fstep"><div class="n">1</div><div class="ft">Place shoe on the <b>desktop scanner</b></div></div>
+          <div class="fstep"><div class="n">2</div><div class="ft">Rapid <b>multi-sensor</b> scan</div></div>
+          <div class="fstep"><div class="n">3</div><div class="ft">Verdict + confidence on the <b>iPhone</b></div></div>
+          <div class="fstep"><div class="n">4</div><div class="ft"><b>Certificate</b> issued + pair added to the database</div></div>
+        </div>
+        <div class="method"><b>Four independent signals</b> — silhouette, spectral reflectance, weight, and microtexture — combine into one verdict, so no single forged detail passes.</div>
+        <div class="chips"><span class="chip">3 sensors live</span><span class="chip">iPhone UI</span><span class="chip">Certificate</span><span class="chip soon">6-sensor unit</span><span class="chip soon">Full camera array</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- WHY PUKKA WINS — CHARTS -->
+  <div class="charts">
+    <div class="chart">
+      <div class="chd"><h3>The Precision Moat</h3><span class="u">what each method measures</span></div>
+      <div class="matrix">
+        <div class="mrow mh"><div class="ml">Signal checked</div><div>Photo apps<span class="ex">Legit App · CheckCheck</span></div><div>Entrupy</div><div class="pk">Pukka</div></div>
+        <div class="mrow"><div class="ml">Silhouette / vision</div><div class="y">✓</div><div class="y">✓</div><div class="pk y">✓</div></div>
+        <div class="mrow"><div class="ml">Microtexture</div><div class="n">—</div><div class="y">✓</div><div class="pk y">✓</div></div>
+        <div class="mrow"><div class="ml">Spectral reflectance</div><div class="n">—</div><div class="n">—</div><div class="pk y">✓</div></div>
+        <div class="mrow"><div class="ml">Weight</div><div class="n">—</div><div class="n">—</div><div class="pk y">✓</div></div>
+      </div>
+      <div class="winline">Competitors authenticate from <span class="x">images alone</span>. Pukka adds <b>spectral reflectance + weight</b> — physical signals a photo can't fake. <b>Four signals, one verdict.</b></div>
+    </div>
+
+    <div class="chart">
+      <div class="chd"><h3>Insured to Value</h3><span class="u">we carry the chargeback</span></div>
+      <div class="riskbars">
+        <div class="rb">
+          <div class="rb-top"><span class="rb-lab">Today — risk on the shop</span><span class="rb-amt bad">−$200 / bad pair</span></div>
+          <div class="rb-track"><div class="rb-fill bad" style="width:100%"><span>Shop absorbs it · wipes 5–10 good sales</span></div></div>
+        </div>
+        <div class="rb">
+          <div class="rb-top"><span class="rb-lab">With Pukka — risk on us</span><span class="rb-amt win">$0 to the shop</span></div>
+          <div class="rb-track"><div class="rb-fill win" style="width:100%"><span>We cover the pair up to $1,500 declared value</span></div></div>
+        </div>
+      </div>
+      <div class="rb-econ"><span class="v">~$1</span><span class="l"><i>target</i> loss reserve <b>per scan</b> — the measured weight + spectral gap keeps misses rare, so we take <b>$200 of risk</b> off the shop for cents. <b>Risk becomes margin.</b></span></div>
+      <div class="winline">The chargeback moves <b>off the shop and onto Pukka</b> — that absorbed risk is what earns <b>reseller trust + brand.</b></div>
+    </div>
+
+    <div class="chart">
+      <div class="chd"><h3>Revenue Ramp</h3><span class="u">ARR · US shops</span></div>
+      <div class="vbars">
+        <div class="vbar"><div class="cv">$0.9M</div><div class="col" style="height:20%"></div><div class="xl"><b>Yr 1</b>250 shops</div></div>
+        <div class="vbar"><div class="cv">~$2.2M</div><div class="col" style="height:49%"></div><div class="xl"><b>Yr 2</b>~600 shops</div></div>
+        <div class="vbar"><div class="cv">$4.5M</div><div class="col" style="height:100%"></div><div class="xl"><b>Yr 3</b>1,250 shops</div></div>
+      </div>
+      <div class="winline">Land <b>1% → 5%</b> of independent US shops in three years at <b>$300/mo</b> — a <b>5×</b> ARR ramp on an 80% gross margin.</div>
+    </div>
+  </div>
+
+  <!-- BUSINESS -->
+  <div class="bizwrap">
+    <div class="biz">
+      <div class="tile">
+        <h3>Business Model <span class="badge">Network effect</span></h3>
+        <div class="fly">
+          <div class="s"><span class="d"></span><span>Every certified pair <b>grows a proprietary database</b></span></div>
+          <div class="s"><span class="d"></span><span>More data → <b>higher accuracy</b> + price/trust signals</span></div>
+          <div class="s"><span class="d"></span><span><b>More shops</b> → more scans → more data → <b>repeat</b></span></div>
+          <div class="loop">A self-reinforcing <b>data network effect</b>: each shop that joins makes the registry more accurate, which pulls in the next. Zillow-style — a free buyer-facing registry builds the moat; shops pay for scans + insurance.</div>
+        </div>
+      </div>
+      <div class="tile">
+        <h3>Unit Economics</h3>
+        <div class="ue">
+          <div class="m"><div class="mv">~$8.6K</div><div class="ml">LTV · $300/mo · 80% margin · 3-yr life</div></div>
+          <div class="m"><div class="mv">~$650</div><div class="ml">CAC · field S&amp;M + deployed scanner</div></div>
+          <div class="m"><div class="mv">~13:1</div><div class="ml">LTV : CAC</div></div>
+          <div class="m"><div class="mv">~3 mo</div><div class="ml">CAC payback</div></div>
+        </div>
+        <div class="ue-foot">Scanner is <b>Pukka-owned</b> (recovered on churn); compute ≈ $0/scan and the <b>~$1 insurance reserve</b> is the only variable cost. <i>Early-pilot targets.</i></div>
+      </div>
+      <div class="tile">
+        <h3>Pricing &amp; Demand</h3>
+        <p>All-in subscription bundles <b>scans + insurance</b> — vs Entrupy's <b>$7/scan</b>, ship-out, no coverage.</p>
+        <div class="wtp-row">
+          <span class="wchip">Starter · <b>$300/mo</b> · ~100 scans + cover to $500</span>
+          <span class="wchip">Pro · <b>$500/mo</b> · ~300 scans + cover to $1,500</span>
+          <span class="wchip">Overage · <b>$3/scan</b></span>
+        </div>
+        <p style="font-size:14px;color:var(--ink2);margin-top:1px;">Willingness-to-pay validated in interviews:</p>
+        <div class="wtp-row">
+          <span class="wchip">Culture · <b>$300–400/mo</b></span>
+          <span class="wchip">Kickclusive · <b>$200/mo</b></span>
+          <span class="wchip">Hyperclub · <b>$3–5/scan</b></span>
+          <span class="wchip">Laced Up · <b>$5/scan</b></span>
+        </div>
+      </div>
+      <div class="tile">
+        <h3>Guarding Against Abuse</h3>
+        <ul class="guard">
+          <li><b>Tamper-proof certificates</b> — signed, with a verification hash.</li>
+          <li><b>Device-bound scans</b> — verdict ties to a real unit, not a photo.</li>
+          <li><b>Declared-value caps + payout reserve</b> contain fraud exposure.</li>
+          <li><b>Anomaly detection</b> on registrations + full audit trail.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="sources"><b>Sources:</b>&nbsp; AIM Group · Cowen / Newsweek · OECD · U.S. CBP · Entrupy (2024) · StockX Brand Protection Report (2024) · RunRepeat · Starter Story &nbsp;·&nbsp; Field interviews: Hyperclub, Culture, Laced Up Manhattan, Kickclusive, Firekicks SD, Kobey's, Shoehabit</div>
+    <div class="mark">PUKKA<small>when we miss, we pay</small></div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<?xml version="1.0" standalone='no'?>
+<!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+
+<!--
+  Pukka Pi mDNS/Bonjour advertisement.
+
+  Install on the Pi at: /etc/avahi/services/pukka.service
+  Then: sudo systemctl restart avahi-daemon
+
+  The iOS PiBrowser (Pukka/Core/PiClient.swift) browses for "_pukka._tcp"
+  on the LAN. When the phone joins the same WiFi, it finds the Pi at
+  <hostname>.local:8080 with no manual IP entry.
+
+  %h expands to the Pi's hostname (e.g. "pukka-pi" -> "pukka-pi.local").
+  Change the <name> if you run multiple Pis on the same network.
+-->
+
+<service-group>
+  <name replace-wildcards="yes">Pukka Scanner on %h</name>
+
+  <service>
+    <type>_pukka._tcp</type>
+    <port>8080</port>
+    <txt-record>version=0.1</txt-record>
+    <txt-record>path=/ping</txt-record>
+  </service>
+</service-group>

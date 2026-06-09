@@ -1,0 +1,544 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02CC1D4D335FFF8CE93E2083 /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1ABBC1E351FCE0C5890ABC6 /* LogView.swift */; };
+		0374132F47E6486D92B64472 /* AddShoeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B0DDEF6A0FCD61A62580FA3 /* AddShoeView.swift */; };
+		037AB608F5A91C4665D1C38E /* MarketplaceDetailViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBF5E63B8076C31415A39BAA /* MarketplaceDetailViews.swift */; };
+		121377BB720C6021F7329F70 /* Poppins-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C3ADEBFF9BE4DA89E3F9BC7A /* Poppins-LightItalic.ttf */; };
+		13BDF61983005F7BA9893466 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D953715F9B6BFB4C562E69D7 /* AuthService.swift */; };
+		14DBC65E6D4183F0C703AEB2 /* Poppins-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BE68CF2E8252E50FCF2B9252 /* Poppins-Light.ttf */; };
+		18C85887A3DEB176AE6298DF /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC2EC87B3AD7A64C56CD3525 /* ProfileView.swift */; };
+		1BCBF4883E73651FB6372A63 /* Poppins-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4CE1DAC62D55631DBB939F92 /* Poppins-SemiBoldItalic.ttf */; };
+		1CD086FCEC8FDC0A86E75667 /* MascotPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E241CA1B6F9DF88B7FD0AB5 /* MascotPlaceholder.swift */; };
+		3052EA1D5BA289C5DFB6832E /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 39D74A4E21DEB28A4937D823 /* Poppins-Bold.ttf */; };
+		3697E83815D26202F2D3CA57 /* Poppins-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2D4F1682CB161CE32E9104EF /* Poppins-ExtraBold.ttf */; };
+		3870DF44FF4236DE9D812D1B /* Poppins-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FB76C6A465BE6E5AFB136A6A /* Poppins-ExtraBoldItalic.ttf */; };
+		48C03531E95307A5FEF632DD /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D60AB77BF128F7A9F9098C79 /* HomeView.swift */; };
+		48EE2E720FD08B8E0B49F37F /* CatalogModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9EB2E42159C7AE8C2A7214B /* CatalogModels.swift */; };
+		4B73878DD59E5F155E8FBF53 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EEAD26B920C65B99A865912 /* SignInView.swift */; };
+		4C04654996F9241D64DADBE8 /* AudioFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62102F4E4677E8CBF52AF033 /* AudioFeedback.swift */; };
+		5039AADCA7D1D0A6030863AC /* AnimatedCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3FFDA067E64AEFB91B606F8 /* AnimatedCounter.swift */; };
+		513E3BBB77462BB2847DCD35 /* ScanCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2815FEDB14DFE3E03F845FBC /* ScanCoordinator.swift */; };
+		59FE624B2BD13C03CF1BFFB8 /* Poppins-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6B13EB883942957F8776224D /* Poppins-BoldItalic.ttf */; };
+		60009E95A8AE982A9AE69CF7 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 397022629EE38859EA166018 /* Models.swift */; };
+		6358D01ECF109FA4BF651A34 /* Poppins-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 21C8446B8B8A35D487ABB3FE /* Poppins-MediumItalic.ttf */; };
+		79B549025960799504043DF6 /* RegistryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE1B4016B4C6AF6FC29A55D /* RegistryView.swift */; };
+		7A2F89565E6C7F1FFD7C0389 /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 21039896EAC824C81D9B343A /* Poppins-SemiBold.ttf */; };
+		7C35B7ABF1A66D218AFB4861 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FB055698FA9E9A57CD5796C /* Haptics.swift */; };
+		7E92D08525C959EB7F2623A3 /* CatalogClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACFF0DCBE7DEE1249ACB83C /* CatalogClient.swift */; };
+		83B2BA151D47EDF70180B196 /* PukkaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ABD1D6F90B99083F0E96D73 /* PukkaApp.swift */; };
+		840A254C172978153D7E9D61 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D650EA886450757AB13AA088 /* Assets.xcassets */; };
+		87F74742CCF59B9F5C1EDE61 /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 23C5ECFFAF7BC62C98BA6130 /* Poppins-Medium.ttf */; };
+		89DC5D13132AF8F366FD4254 /* CatalogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F98642B4ACA99D92EED2EE0A /* CatalogStore.swift */; };
+		8ABB45B7F2D066622966FB5E /* Poppins-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8FBC1E50F994694ED8F27E51 /* Poppins-ExtraLightItalic.ttf */; };
+		8EA8AA3A7FB2A469A1F95A4E /* Poppins-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3EBCA92A4B69D1AD5D210D71 /* Poppins-ThinItalic.ttf */; };
+		8FB96A040B7EBFA91D988C75 /* Poppins-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9790F01BEE483E05F81E2A34 /* Poppins-Black.ttf */; };
+		968C1D3286B6EB603690ABA7 /* Poppins-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E24DE4BAAB637B71BC4586A4 /* Poppins-Thin.ttf */; };
+		970853A72020732820F3F616 /* PiClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC8369870305F097C9BB9542 /* PiClient.swift */; };
+		A85FBABF2E51FC3B0B102C8C /* ScanStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A67607C2A8186ED7D60D1071 /* ScanStore.swift */; };
+		ACAD3EFEC0ADF36E6B980C34 /* ScanFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68FE92EE1BE20633FF20475B /* ScanFlowView.swift */; };
+		B735CA5873AA6A96DBA02BAA /* ImageCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0748480B063DFC6ED1B360F5 /* ImageCaptureView.swift */; };
+		B7C4326D86D68BB359C66D12 /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1A304CB3BFF83230ADCC4B05 /* Poppins-Regular.ttf */; };
+		C1EC44D261715F87472F0739 /* PhotoCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66F501690D7979FFC8257208 /* PhotoCapture.swift */; };
+		CB4045A5FAD7F43170B6760B /* Poppins-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9DAC45289E1D92604BC7210E /* Poppins-Italic.ttf */; };
+		CFC67AB98DCEE445186A20C8 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57B5CCBA91296ECADD3658C /* RootView.swift */; };
+		D0278912E078C87838785EFD /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6D53D4203EF71D493C21875 /* Components.swift */; };
+		D94B76038EBD8A940BBCC530 /* Fonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = B277F55EECEA4F0995483088 /* Fonts.swift */; };
+		DB92EE37C14AD4D87B87BF8F /* MarketplaceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6C8286958B2537D40A6522D /* MarketplaceModels.swift */; };
+		DBE16202E09AE855614545A1 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB65EB4E55E66A87FB66E19D /* OnboardingView.swift */; };
+		DDA23D9484D77480710A1D99 /* Poppins.zip in Resources */ = {isa = PBXBuildFile; fileRef = 0A0E5AC5138EE7D01C8343E5 /* Poppins.zip */; };
+		DF4956624E0BCFE0156A2128 /* Poppins-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9560B388735F424E0F236BA2 /* Poppins-ExtraLight.ttf */; };
+		E6428128FF6A0B75974F9189 /* MarketplaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65BBA5089A8D242F7CDD7E8C /* MarketplaceView.swift */; };
+		E8BB775E9FB37EFD959278EC /* Poppins-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9E3895136FBEBA79813158BC /* Poppins-BlackItalic.ttf */; };
+		F275C936918E3FADE7F3A142 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F113CEEF77A53FEB5E613B40 /* Theme.swift */; };
+		F4CD8222E99E57EEC66A1644 /* ShoeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E23C84848EA555EB5333C30 /* ShoeDetailView.swift */; };
+		F76E6B994DF189C3CA1DF2E3 /* MarketplaceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E2F0D9A9AC011D73FA2A395 /* MarketplaceStore.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0748480B063DFC6ED1B360F5 /* ImageCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCaptureView.swift; sourceTree = "<group>"; };
+		0A0E5AC5138EE7D01C8343E5 /* Poppins.zip */ = {isa = PBXFileReference; lastKnownFileType = archive.zip; path = Poppins.zip; sourceTree = "<group>"; };
+		0EEAD26B920C65B99A865912 /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
+		1A304CB3BFF83230ADCC4B05 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Regular.ttf"; sourceTree = "<group>"; };
+		1E2F0D9A9AC011D73FA2A395 /* MarketplaceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketplaceStore.swift; sourceTree = "<group>"; };
+		21039896EAC824C81D9B343A /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-SemiBold.ttf"; sourceTree = "<group>"; };
+		21C8446B8B8A35D487ABB3FE /* Poppins-MediumItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-MediumItalic.ttf"; sourceTree = "<group>"; };
+		23C5ECFFAF7BC62C98BA6130 /* Poppins-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Medium.ttf"; sourceTree = "<group>"; };
+		2815FEDB14DFE3E03F845FBC /* ScanCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanCoordinator.swift; sourceTree = "<group>"; };
+		2D4F1682CB161CE32E9104EF /* Poppins-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-ExtraBold.ttf"; sourceTree = "<group>"; };
+		397022629EE38859EA166018 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		39D74A4E21DEB28A4937D823 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Bold.ttf"; sourceTree = "<group>"; };
+		3B0DDEF6A0FCD61A62580FA3 /* AddShoeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddShoeView.swift; sourceTree = "<group>"; };
+		3EBCA92A4B69D1AD5D210D71 /* Poppins-ThinItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-ThinItalic.ttf"; sourceTree = "<group>"; };
+		4CE1DAC62D55631DBB939F92 /* Poppins-SemiBoldItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
+		5ACFF0DCBE7DEE1249ACB83C /* CatalogClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogClient.swift; sourceTree = "<group>"; };
+		62102F4E4677E8CBF52AF033 /* AudioFeedback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioFeedback.swift; sourceTree = "<group>"; };
+		65BBA5089A8D242F7CDD7E8C /* MarketplaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketplaceView.swift; sourceTree = "<group>"; };
+		66F501690D7979FFC8257208 /* PhotoCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCapture.swift; sourceTree = "<group>"; };
+		68FE92EE1BE20633FF20475B /* ScanFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanFlowView.swift; sourceTree = "<group>"; };
+		6B13EB883942957F8776224D /* Poppins-BoldItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-BoldItalic.ttf"; sourceTree = "<group>"; };
+		7ABD1D6F90B99083F0E96D73 /* PukkaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PukkaApp.swift; sourceTree = "<group>"; };
+		7DE1B4016B4C6AF6FC29A55D /* RegistryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistryView.swift; sourceTree = "<group>"; };
+		7E23C84848EA555EB5333C30 /* ShoeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoeDetailView.swift; sourceTree = "<group>"; };
+		7FB055698FA9E9A57CD5796C /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		88B1063621D6024FD69C3C12 /* Pukka.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Pukka.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8E241CA1B6F9DF88B7FD0AB5 /* MascotPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MascotPlaceholder.swift; sourceTree = "<group>"; };
+		8FBC1E50F994694ED8F27E51 /* Poppins-ExtraLightItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-ExtraLightItalic.ttf"; sourceTree = "<group>"; };
+		9560B388735F424E0F236BA2 /* Poppins-ExtraLight.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-ExtraLight.ttf"; sourceTree = "<group>"; };
+		9790F01BEE483E05F81E2A34 /* Poppins-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Black.ttf"; sourceTree = "<group>"; };
+		9DAC45289E1D92604BC7210E /* Poppins-Italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Italic.ttf"; sourceTree = "<group>"; };
+		9E3895136FBEBA79813158BC /* Poppins-BlackItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-BlackItalic.ttf"; sourceTree = "<group>"; };
+		A67607C2A8186ED7D60D1071 /* ScanStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanStore.swift; sourceTree = "<group>"; };
+		B277F55EECEA4F0995483088 /* Fonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fonts.swift; sourceTree = "<group>"; };
+		BB65EB4E55E66A87FB66E19D /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		BE68CF2E8252E50FCF2B9252 /* Poppins-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Light.ttf"; sourceTree = "<group>"; };
+		C3ADEBFF9BE4DA89E3F9BC7A /* Poppins-LightItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-LightItalic.ttf"; sourceTree = "<group>"; };
+		C9EB2E42159C7AE8C2A7214B /* CatalogModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogModels.swift; sourceTree = "<group>"; };
+		CC2EC87B3AD7A64C56CD3525 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		CC8369870305F097C9BB9542 /* PiClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiClient.swift; sourceTree = "<group>"; };
+		D1ABBC1E351FCE0C5890ABC6 /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
+		D3FFDA067E64AEFB91B606F8 /* AnimatedCounter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedCounter.swift; sourceTree = "<group>"; };
+		D60AB77BF128F7A9F9098C79 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		D650EA886450757AB13AA088 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D953715F9B6BFB4C562E69D7 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		E24DE4BAAB637B71BC4586A4 /* Poppins-Thin.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Thin.ttf"; sourceTree = "<group>"; };
+		E6D53D4203EF71D493C21875 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		F113CEEF77A53FEB5E613B40 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		F57B5CCBA91296ECADD3658C /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		F6C8286958B2537D40A6522D /* MarketplaceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketplaceModels.swift; sourceTree = "<group>"; };
+		F98642B4ACA99D92EED2EE0A /* CatalogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogStore.swift; sourceTree = "<group>"; };
+		FB76C6A465BE6E5AFB136A6A /* Poppins-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-ExtraBoldItalic.ttf"; sourceTree = "<group>"; };
+		FBF5E63B8076C31415A39BAA /* MarketplaceDetailViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketplaceDetailViews.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0A3C55AF06A8FF6C7FB93111 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				88B1063621D6024FD69C3C12 /* Pukka.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		21F16141CB989EC735349C05 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				3B0DDEF6A0FCD61A62580FA3 /* AddShoeView.swift */,
+				D60AB77BF128F7A9F9098C79 /* HomeView.swift */,
+				0748480B063DFC6ED1B360F5 /* ImageCaptureView.swift */,
+				D1ABBC1E351FCE0C5890ABC6 /* LogView.swift */,
+				FBF5E63B8076C31415A39BAA /* MarketplaceDetailViews.swift */,
+				65BBA5089A8D242F7CDD7E8C /* MarketplaceView.swift */,
+				BB65EB4E55E66A87FB66E19D /* OnboardingView.swift */,
+				CC2EC87B3AD7A64C56CD3525 /* ProfileView.swift */,
+				7DE1B4016B4C6AF6FC29A55D /* RegistryView.swift */,
+				68FE92EE1BE20633FF20475B /* ScanFlowView.swift */,
+				7E23C84848EA555EB5333C30 /* ShoeDetailView.swift */,
+				0EEAD26B920C65B99A865912 /* SignInView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		59776732EFB730D7FA8D7185 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				70828B812EDDE399536B0503 /* Fonts */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		70828B812EDDE399536B0503 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				9790F01BEE483E05F81E2A34 /* Poppins-Black.ttf */,
+				9E3895136FBEBA79813158BC /* Poppins-BlackItalic.ttf */,
+				39D74A4E21DEB28A4937D823 /* Poppins-Bold.ttf */,
+				6B13EB883942957F8776224D /* Poppins-BoldItalic.ttf */,
+				2D4F1682CB161CE32E9104EF /* Poppins-ExtraBold.ttf */,
+				FB76C6A465BE6E5AFB136A6A /* Poppins-ExtraBoldItalic.ttf */,
+				9560B388735F424E0F236BA2 /* Poppins-ExtraLight.ttf */,
+				8FBC1E50F994694ED8F27E51 /* Poppins-ExtraLightItalic.ttf */,
+				9DAC45289E1D92604BC7210E /* Poppins-Italic.ttf */,
+				BE68CF2E8252E50FCF2B9252 /* Poppins-Light.ttf */,
+				C3ADEBFF9BE4DA89E3F9BC7A /* Poppins-LightItalic.ttf */,
+				23C5ECFFAF7BC62C98BA6130 /* Poppins-Medium.ttf */,
+				21C8446B8B8A35D487ABB3FE /* Poppins-MediumItalic.ttf */,
+				1A304CB3BFF83230ADCC4B05 /* Poppins-Regular.ttf */,
+				21039896EAC824C81D9B343A /* Poppins-SemiBold.ttf */,
+				4CE1DAC62D55631DBB939F92 /* Poppins-SemiBoldItalic.ttf */,
+				E24DE4BAAB637B71BC4586A4 /* Poppins-Thin.ttf */,
+				3EBCA92A4B69D1AD5D210D71 /* Poppins-ThinItalic.ttf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		82026F24599947154D25A6C2 = {
+			isa = PBXGroup;
+			children = (
+				E45D8173FB32A958D46E6F9B /* Pukka */,
+				0A3C55AF06A8FF6C7FB93111 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B7788A9E08A4B8001FF6FFFB /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				D3FFDA067E64AEFB91B606F8 /* AnimatedCounter.swift */,
+				62102F4E4677E8CBF52AF033 /* AudioFeedback.swift */,
+				D953715F9B6BFB4C562E69D7 /* AuthService.swift */,
+				5ACFF0DCBE7DEE1249ACB83C /* CatalogClient.swift */,
+				C9EB2E42159C7AE8C2A7214B /* CatalogModels.swift */,
+				F98642B4ACA99D92EED2EE0A /* CatalogStore.swift */,
+				E6D53D4203EF71D493C21875 /* Components.swift */,
+				B277F55EECEA4F0995483088 /* Fonts.swift */,
+				7FB055698FA9E9A57CD5796C /* Haptics.swift */,
+				F6C8286958B2537D40A6522D /* MarketplaceModels.swift */,
+				1E2F0D9A9AC011D73FA2A395 /* MarketplaceStore.swift */,
+				8E241CA1B6F9DF88B7FD0AB5 /* MascotPlaceholder.swift */,
+				397022629EE38859EA166018 /* Models.swift */,
+				66F501690D7979FFC8257208 /* PhotoCapture.swift */,
+				CC8369870305F097C9BB9542 /* PiClient.swift */,
+				2815FEDB14DFE3E03F845FBC /* ScanCoordinator.swift */,
+				A67607C2A8186ED7D60D1071 /* ScanStore.swift */,
+				F113CEEF77A53FEB5E613B40 /* Theme.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		E45D8173FB32A958D46E6F9B /* Pukka */ = {
+			isa = PBXGroup;
+			children = (
+				D650EA886450757AB13AA088 /* Assets.xcassets */,
+				0A0E5AC5138EE7D01C8343E5 /* Poppins.zip */,
+				7ABD1D6F90B99083F0E96D73 /* PukkaApp.swift */,
+				F57B5CCBA91296ECADD3658C /* RootView.swift */,
+				B7788A9E08A4B8001FF6FFFB /* Core */,
+				59776732EFB730D7FA8D7185 /* Resources */,
+				21F16141CB989EC735349C05 /* Views */,
+			);
+			path = Pukka;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		73897F51A709F25EC7A31593 /* Pukka */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9006BEDD217E9BB5341CB629 /* Build configuration list for PBXNativeTarget "Pukka" */;
+			buildPhases = (
+				735861FFB7A4E4407DF7FD69 /* Sources */,
+				9728D0BBF1FE8E439BFEBB56 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Pukka;
+			packageProductDependencies = (
+			);
+			productName = Pukka;
+			productReference = 88B1063621D6024FD69C3C12 /* Pukka.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8AD80B664D0218BA5BE1F9AD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					73897F51A709F25EC7A31593 = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = 16DC7D63A0D399459C46F48D /* Build configuration list for PBXProject "Pukka" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 82026F24599947154D25A6C2;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0A3C55AF06A8FF6C7FB93111 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				73897F51A709F25EC7A31593 /* Pukka */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9728D0BBF1FE8E439BFEBB56 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				840A254C172978153D7E9D61 /* Assets.xcassets in Resources */,
+				8FB96A040B7EBFA91D988C75 /* Poppins-Black.ttf in Resources */,
+				E8BB775E9FB37EFD959278EC /* Poppins-BlackItalic.ttf in Resources */,
+				3052EA1D5BA289C5DFB6832E /* Poppins-Bold.ttf in Resources */,
+				59FE624B2BD13C03CF1BFFB8 /* Poppins-BoldItalic.ttf in Resources */,
+				3697E83815D26202F2D3CA57 /* Poppins-ExtraBold.ttf in Resources */,
+				3870DF44FF4236DE9D812D1B /* Poppins-ExtraBoldItalic.ttf in Resources */,
+				DF4956624E0BCFE0156A2128 /* Poppins-ExtraLight.ttf in Resources */,
+				8ABB45B7F2D066622966FB5E /* Poppins-ExtraLightItalic.ttf in Resources */,
+				CB4045A5FAD7F43170B6760B /* Poppins-Italic.ttf in Resources */,
+				14DBC65E6D4183F0C703AEB2 /* Poppins-Light.ttf in Resources */,
+				121377BB720C6021F7329F70 /* Poppins-LightItalic.ttf in Resources */,
+				87F74742CCF59B9F5C1EDE61 /* Poppins-Medium.ttf in Resources */,
+				6358D01ECF109FA4BF651A34 /* Poppins-MediumItalic.ttf in Resources */,
+				B7C4326D86D68BB359C66D12 /* Poppins-Regular.ttf in Resources */,
+				7A2F89565E6C7F1FFD7C0389 /* Poppins-SemiBold.ttf in Resources */,
+				1BCBF4883E73651FB6372A63 /* Poppins-SemiBoldItalic.ttf in Resources */,
+				968C1D3286B6EB603690ABA7 /* Poppins-Thin.ttf in Resources */,
+				8EA8AA3A7FB2A469A1F95A4E /* Poppins-ThinItalic.ttf in Resources */,
+				DDA23D9484D77480710A1D99 /* Poppins.zip in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		735861FFB7A4E4407DF7FD69 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0374132F47E6486D92B64472 /* AddShoeView.swift in Sources */,
+				5039AADCA7D1D0A6030863AC /* AnimatedCounter.swift in Sources */,
+				4C04654996F9241D64DADBE8 /* AudioFeedback.swift in Sources */,
+				13BDF61983005F7BA9893466 /* AuthService.swift in Sources */,
+				7E92D08525C959EB7F2623A3 /* CatalogClient.swift in Sources */,
+				48EE2E720FD08B8E0B49F37F /* CatalogModels.swift in Sources */,
+				89DC5D13132AF8F366FD4254 /* CatalogStore.swift in Sources */,
+				D0278912E078C87838785EFD /* Components.swift in Sources */,
+				D94B76038EBD8A940BBCC530 /* Fonts.swift in Sources */,
+				7C35B7ABF1A66D218AFB4861 /* Haptics.swift in Sources */,
+				48C03531E95307A5FEF632DD /* HomeView.swift in Sources */,
+				B735CA5873AA6A96DBA02BAA /* ImageCaptureView.swift in Sources */,
+				02CC1D4D335FFF8CE93E2083 /* LogView.swift in Sources */,
+				037AB608F5A91C4665D1C38E /* MarketplaceDetailViews.swift in Sources */,
+				DB92EE37C14AD4D87B87BF8F /* MarketplaceModels.swift in Sources */,
+				F76E6B994DF189C3CA1DF2E3 /* MarketplaceStore.swift in Sources */,
+				E6428128FF6A0B75974F9189 /* MarketplaceView.swift in Sources */,
+				1CD086FCEC8FDC0A86E75667 /* MascotPlaceholder.swift in Sources */,
+				60009E95A8AE982A9AE69CF7 /* Models.swift in Sources */,
+				DBE16202E09AE855614545A1 /* OnboardingView.swift in Sources */,
+				C1EC44D261715F87472F0739 /* PhotoCapture.swift in Sources */,
+				970853A72020732820F3F616 /* PiClient.swift in Sources */,
+				18C85887A3DEB176AE6298DF /* ProfileView.swift in Sources */,
+				83B2BA151D47EDF70180B196 /* PukkaApp.swift in Sources */,
+				79B549025960799504043DF6 /* RegistryView.swift in Sources */,
+				CFC67AB98DCEE445186A20C8 /* RootView.swift in Sources */,
+				513E3BBB77462BB2847DCD35 /* ScanCoordinator.swift in Sources */,
+				ACAD3EFEC0ADF36E6B980C34 /* ScanFlowView.swift in Sources */,
+				A85FBABF2E51FC3B0B102C8C /* ScanStore.swift in Sources */,
+				F4CD8222E99E57EEC66A1644 /* ShoeDetailView.swift in Sources */,
+				4B73878DD59E5F155E8FBF53 /* SignInView.swift in Sources */,
+				F275C936918E3FADE7F3A142 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		4CB7142544512F3C86197556 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.2.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		4D6EA93965FC7F050EB3FC56 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Pukka/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pukka.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A58C325985DA3C1C26FBDD84 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.2.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		D082B3FFD015539D2444E6A1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Pukka/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pukka.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		16DC7D63A0D399459C46F48D /* Build configuration list for PBXProject "Pukka" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4CB7142544512F3C86197556 /* Debug */,
+				A58C325985DA3C1C26FBDD84 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9006BEDD217E9BB5341CB629 /* Build configuration list for PBXNativeTarget "Pukka" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D082B3FFD015539D2444E6A1 /* Debug */,
+				4D6EA93965FC7F050EB3FC56 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8AD80B664D0218BA5BE1F9AD /* Project object */;
+}

@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+venv/
+.pio/
+dist/
+build/
+slprj/
+.DS_Store
+__pycache__/
+*.pyc
+*.slxc
+
+# Reports / compiled PDFs — not published
+*.pdf

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pukka — System Architecture</title>
+<style>
+/* =====================================================================
+   PUKKA DIAGRAM DESIGN SYSTEM  ·  Apple WWDC / Developer aesthetic
+   Reuse these tokens for every diagram in this course.
+   Principles: one accent, generous whitespace, SF Pro, quiet hierarchy,
+   say less. Caption lives in LaTeX — the diagram only shows structure.
+
+   This diagram: the VALUE LOOP (the actions) is the hero; the system
+   architecture sits underneath as the information that powers each action.
+   ===================================================================== */
+:root{
+  --ink:#1D1D1F;          /* primary text (Apple near-black)      */
+  --ink-2:#6E6E73;        /* secondary text                       */
+  --ink-3:#9C9CA3;        /* tertiary / mono detail               */
+  --hair:#E6E6EA;         /* hairline borders                     */
+  --surface:#FFFFFF;      /* card surface                         */
+  --panel:#F5F5F7;        /* supporting-tier panel (Apple gray)   */
+  --canvas:#FFFFFF;       /* page background                      */
+  --accent:#24C16D;       /* Pukka green — the ONE accent         */
+  --accent-ink:#0F8A4C;   /* accent text on tint (AA contrast)    */
+  --accent-tint:rgba(36,193,109,.10);
+  --accent-line:rgba(36,193,109,.55);
+  --radius:24px;
+  --radius-sm:16px;
+  --font:-apple-system,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
+  --mono:"SF Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@page{ size:13.6in 7.7in; margin:0; }
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ background:var(--canvas); }
+body{
+  width:13.6in; height:7.7in;
+  font-family:var(--font);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  display:flex; flex-direction:column;
+  padding:52px 76px 46px;
+}
+
+/* ---- kicker ---------------------------------------------------------- */
+.kicker{
+  font-size:13px; font-weight:590; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--ink-3);
+  display:flex; align-items:center; gap:11px; margin-bottom:30px;
+}
+.kicker .dot{ width:8px; height:8px; border-radius:50%; background:var(--accent); }
+
+/* =====================================================================
+   TIER 1 — THE HERO: the value-loop actions
+   ===================================================================== */
+.loop{ display:flex; align-items:stretch; justify-content:center; gap:0; }
+
+.step{
+  flex:1 1 0; background:var(--surface);
+  border:1px solid var(--hair); border-radius:var(--radius);
+  padding:30px 30px 30px; position:relative;
+  box-shadow:0 1px 2px rgba(0,0,0,.03),0 18px 44px rgba(0,0,0,.055);
+  display:flex; flex-direction:column;
+}
+.step .num{ position:absolute; top:26px; right:28px; font-size:14px;
+  font-weight:650; color:var(--ink-3); letter-spacing:.02em;
+  font-variant-numeric:tabular-nums; }
+.chip{
+  width:58px; height:58px; border-radius:16px; background:var(--accent-tint);
+  display:flex; align-items:center; justify-content:center; margin-bottom:24px;
+}
+.chip svg{ width:30px; height:30px; stroke:var(--accent-ink); stroke-width:1.7;
+  fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.step h3{ font-size:27px; font-weight:600; letter-spacing:-.018em; }
+.step p{ margin-top:7px; font-size:15.5px; font-weight:450; color:var(--ink-2);
+  line-height:1.35; }
+
+/* arrow between hero steps */
+.arrow{ flex:0 0 64px; display:flex; align-items:center; justify-content:center;
+  color:var(--accent); }
+.arrow svg{ width:26px; height:26px; stroke:currentColor; stroke-width:2;
+  fill:none; stroke-linecap:round; stroke-linejoin:round; }
+
+/* ---- bridge label between the two tiers ----------------------------- */
+.bridge{ display:flex; align-items:center; gap:18px; margin:30px 4px 18px; }
+.bridge .line{ flex:1; height:1px; background:var(--hair); }
+.bridge .lbl{ font-size:11.5px; font-weight:590; letter-spacing:.17em;
+  text-transform:uppercase; color:var(--ink-3); }
+
+/* =====================================================================
+   TIER 2 — SUPPORTING: the system architecture (information for the actions)
+   ===================================================================== */
+.arch{
+  background:var(--panel); border-radius:var(--radius);
+  padding:26px 30px; display:flex; align-items:center; justify-content:center;
+}
+.comp{
+  flex:1 1 0; background:var(--surface);
+  border:1px solid var(--hair); border-radius:var(--radius-sm);
+  padding:20px 22px;
+}
+.comp.hub{ box-shadow:0 1px 2px rgba(0,0,0,.03),0 10px 26px rgba(36,193,109,.10); }
+.comp .head{ display:flex; align-items:center; gap:12px; }
+.cchip{ width:36px; height:36px; border-radius:11px; background:var(--accent-tint);
+  display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+.comp.hub .cchip{ background:var(--accent); }
+.comp.hub .cchip svg{ stroke:#fff; }
+.cchip svg{ width:20px; height:20px; stroke:var(--accent-ink); stroke-width:1.7;
+  fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.comp h4{ font-size:16.5px; font-weight:600; letter-spacing:-.01em; }
+.comp .stack{ margin-top:2px; font-size:11.5px; font-weight:500; color:var(--ink-3); }
+.comp .meta{ margin-top:14px; font-size:13px; color:var(--ink-2); line-height:1.5;
+  font-weight:450; }
+.comp .api{ margin-top:9px; font-family:var(--mono); font-size:11px;
+  color:var(--ink-3); line-height:1.55; }
+
+/* connector between architecture components */
+.conn{ flex:0 0 80px; position:relative; height:120px;
+  display:flex; align-items:center; justify-content:center; }
+.conn .wire{ position:absolute; top:50%; left:4px; right:4px; height:1.5px;
+  background:var(--accent-line); transform:translateY(-50%); }
+.conn .plabel{ position:relative; z-index:1; background:var(--panel);
+  padding:3px 8px; font-family:var(--mono); font-size:10.5px; font-weight:500;
+  color:var(--ink-2); text-align:center; line-height:1.4; }
+</style>
+</head>
+<body>
+
+  <div class="kicker"><span class="dot"></span>Pukka · Value Loop &amp; System Architecture</div>
+
+  <!-- ============ TIER 1 · HERO — the actions ============ -->
+  <div class="loop">
+
+    <div class="step">
+      <span class="num">01</span>
+      <div class="chip">
+        <svg viewBox="0 0 24 24"><path d="M4 7V4.5A.5.5 0 014.5 4H7M17 4h2.5a.5.5 0 01.5.5V7M20 17v2.5a.5.5 0 01-.5.5H17M7 20H4.5a.5.5 0 01-.5-.5V17"/><circle cx="12" cy="12" r="3.2"/></svg>
+      </div>
+      <h3>Scan</h3>
+      <p>Multi-sensor capture of the pair</p>
+    </div>
+
+    <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+
+    <div class="step">
+      <span class="num">02</span>
+      <div class="chip">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.4 1.7 2.9-.2 1 2.8 2.4 1.6-.9 2.8.9 2.8-2.4 1.6-1 2.8-2.9-.2L12 21l-2.4-1.7-2.9.2-1-2.8L3.3 15l.9-2.8-.9-2.8 2.4-1.6 1-2.8 2.9.2z"/><path d="M9.3 12l1.9 1.9 3.6-3.8"/></svg>
+      </div>
+      <h3>Verdict</h3>
+      <p>Genuine vs. fake, sensor-fused</p>
+    </div>
+
+    <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+
+    <div class="step">
+      <span class="num">03</span>
+      <div class="chip">
+        <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v9a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M14 3v4h4"/><circle cx="11" cy="12.5" r="2.3"/><path d="M9.4 14.3L8.5 18l2.5-1.3 2.5 1.3-.9-3.7"/></svg>
+      </div>
+      <h3>Certificate</h3>
+      <p>Insurance-backed, issued</p>
+    </div>
+
+    <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+
+    <div class="step">
+      <span class="num">04</span>
+      <div class="chip">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V6"/><path d="M5 12c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8"/></svg>
+      </div>
+      <h3>Catalog</h3>
+      <p>Into the shared registry</p>
+    </div>
+
+  </div>
+
+  <!-- ============ bridge ============ -->
+  <div class="bridge">
+    <span class="line"></span>
+    <span class="lbl">Powered by · System architecture</span>
+    <span class="line"></span>
+  </div>
+
+  <!-- ============ TIER 2 · SUPPORTING — the architecture ============ -->
+  <div class="arch">
+
+    <div class="comp">
+      <div class="head">
+        <div class="cchip"><svg viewBox="0 0 24 24"><path d="M4 7V4.5A.5.5 0 014.5 4H7M17 4h2.5a.5.5 0 01.5.5V7M20 17v2.5a.5.5 0 01-.5.5H17M7 20H4.5a.5.5 0 01-.5-.5V17"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div><h4>Raspberry Pi Scanner</h4><div class="stack">FastAPI · on-device</div></div>
+      </div>
+      <div class="meta">Optical camera · spectral · load cell</div>
+      <div class="api">POST /capture → WS progress<br>→ /authenticate → /result</div>
+    </div>
+
+    <div class="conn"><div class="wire"></div><div class="plabel">HTTP<br>+ WebSocket</div></div>
+
+    <div class="comp hub">
+      <div class="head">
+        <div class="cchip"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div>
+        <div><h4>iPhone app · hub</h4><div class="stack">SwiftUI · shop interface</div></div>
+      </div>
+      <div class="meta">RoutingPiClient · CatalogClient<br>routes <code style="font-family:var(--mono);font-size:11px">LAN ↔ Mock</code>, no rebuild</div>
+      <div class="api">drives the loop end to end</div>
+    </div>
+
+    <div class="conn"><div class="wire"></div><div class="plabel">HTTP</div></div>
+
+    <div class="comp">
+      <div class="head">
+        <div class="cchip"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V6"/><path d="M5 12c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8"/></svg></div>
+        <div><h4>Catalog Backend</h4><div class="stack">FastAPI · SQLModel · Postgres</div></div>
+      </div>
+      <div class="meta">Issues certificate · contribution tiers</div>
+      <div class="api">POST /shoes · /certificate · /stats</div>
+    </div>
+
+  </div>
+
+</body>
+</html>

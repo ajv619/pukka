@@ -1,0 +1,28 @@
+# Hardware-only dependencies. Install these ON THE PIS, on top of
+# requirements.txt:  pip install -r requirements.txt -r requirements-pi.txt
+#
+# They do NOT install on macOS/Windows, so they're kept out of the main
+# requirements file to keep the laptop dev/mock path working.
+#
+# Install per Pi (only what that Pi needs):
+#   Main Pi (camera + spectral): picamera2, adafruit-blinka, adafruit-circuitpython-as726x
+#   Camera-only Pi             : picamera2
+#   Weight Pi                  : RPi.GPIO, hx711
+
+# --- Camera (Pi Camera Module v2) ---
+# picamera2 ships with Raspberry Pi OS Bullseye+. Prefer the apt package:
+#   sudo apt install -y python3-picamera2
+# If you must pip-install into a venv, create it with --system-site-packages.
+# picamera2
+
+# --- Spectral (AS7263 over I2C), main Pi only ---
+adafruit-blinka
+adafruit-circuitpython-as726x
+
+# --- Optional best-effort toe-shape scoring, main Pi only ---
+Pillow
+numpy
+
+# --- Load cells (HX711 over GPIO), weight Pi only ---
+RPi.GPIO
+hx711

@@ -1,0 +1,21 @@
+{
+  "_about": "Demo authentication baselines for the Pi BaselineAuthenticator (sensors.py). The scan is classified against whichever of these two records it is closer to. spectralBands are the 6 raw AS7263 NIR bands in the order the driver returns them: 610, 680, 730, 760, 810, 860 nm. Values below are the measured real vs fake averages (see spectral_raw.png). weightGrams is null until the Case A / Case B weights are measured — with it null, the verdict runs on spectral alone, which already separates the pair cleanly. Fill in the two weights to add the weight signal.",
+  "baselines": {
+    "authentic": {
+      "label": "authentic",
+      "capturedAt": null,
+      "weightGrams": null,
+      "spectralBands": [546.87, 198.58, 79.16, 47.29, 52.52, 27.84],
+      "imagePath": null,
+      "source": "Real Air Jordan 1 — AS7263 average (spectral_raw.png). TODO: set weightGrams to the measured Case A weight."
+    },
+    "counterfeit": {
+      "label": "counterfeit",
+      "capturedAt": null,
+      "weightGrams": null,
+      "spectralBands": [897.06, 348.06, 146.84, 85.20, 86.75, 45.44],
+      "imagePath": null,
+      "source": "Counterfeit pair — AS7263 average (spectral_raw.png). TODO: set weightGrams to the measured Case B weight."
+    }
+  }
+}
